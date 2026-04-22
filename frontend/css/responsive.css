@@ -1,0 +1,355 @@
+/* ملف التنسيقات للشاشات المختلفة */
+
+/* شاشات كبيرة (أكبر من 1200px) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* شاشات متوسطة (من 992px إلى 1199px) */
+@media (max-width: 1199px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.75rem; }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* شاشات صغيرة (من 768px إلى 991px) */
+@media (max-width: 991px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background-color: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--shadow-lg);
+        border-radius: 0 0 var(--radius) var(--radius);
+        z-index: 999;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .user-section {
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    .user-menu {
+        position: static;
+        margin-top: 10px;
+        width: 100%;
+    }
+    
+    .search-box {
+        flex-wrap: wrap;
+    }
+    
+    .category-filter {
+        flex: 1;
+        min-width: auto;
+    }
+    
+    .cart-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .cart-summary {
+        position: static;
+    }
+    
+    .admin-product-card,
+    .admin-order-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .admin-product-image {
+        margin: 0 auto;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* شاشات الأجهزة المحمولة (أقل من 768px) */
+@media (max-width: 767px) {
+    .container {
+        max-width: 540px;
+        padding: 0 15px;
+    }
+    
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    
+    .hero {
+        padding: 60px 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1.125rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .products-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .sort-select {
+        width: 100%;
+    }
+    
+    .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .cart-item-image {
+        margin: 0 auto;
+    }
+    
+    .order-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .order-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .admin-tabs {
+        flex-direction: column;
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .alert-container {
+        left: 20px;
+        max-width: calc(100% - 40px);
+    }
+}
+
+/* شاشات صغيرة جداً (أقل من 576px) */
+@media (max-width: 575px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    h1 { font-size: 1.75rem; }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.875rem;
+    }
+    
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    
+    .auth-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .auth-buttons .btn {
+        width: 100%;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .search-input,
+    .search-btn,
+    .category-filter {
+        width: 100%;
+    }
+    
+    .modal-content {
+        margin: 10px;
+        max-height: calc(100vh - 20px);
+    }
+}
+
+/* تحسينات للأجهزة التي تدعم اللمس */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+    
+    .product-card:hover {
+        transform: none;
+    }
+    
+    .feature:hover {
+        transform: none;
+    }
+    
+    .nav-link {
+        padding: 15px;
+    }
+    
+    .quantity-btn,
+    .modal-close,
+    .alert-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    input,
+    select,
+    textarea {
+        font-size: 16px; /* منع التكبير في iOS */
+    }
+}
+
+/* تحسينات للوضع الداكن */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+    }
+    
+    .navbar,
+    .search-section,
+    .product-card,
+    .cart-items,
+    .cart-summary,
+    .orders-container,
+    .admin-products,
+    .admin-orders,
+    .modal-content,
+    .admin-header,
+    .admin-tabs,
+    .products-header,
+    .feature,
+    .stat-card,
+    .order-card {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+    }
+    
+    .nav-link,
+    .user-action {
+        color: #e0e0e0;
+    }
+    
+    .nav-link:hover,
+    .user-action:hover {
+        background-color: #3d3d3d;
+    }
+    
+    input,
+    select,
+    textarea {
+        background-color: #3d3d3d;
+        color: #e0e0e0;
+        border-color: #4d4d4d;
+    }
+    
+    .search-input:focus,
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+    }
+    
+    .footer {
+        background-color: #1a1a1a;
+    }
+}
+
+/* تحسينات للطباعة */
+@media print {
+    .navbar,
+    .search-section,
+    .footer,
+    .btn,
+    .modal,
+    .alert-container,
+    .loading-overlay {
+        display: none !important;
+    }
+    
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+    
+    .main-content {
+        min-height: auto;
+        padding: 0;
+    }
+    
+    .page {
+        display: block !important;
+        break-inside: avoid;
+    }
+}

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني </title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-store"></i>
+                <span>Oveer</span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    الرئيسية
+                </a>
+                <a href="#products" class="nav-link">
+                    <i class="fas fa-shopping-bag"></i>
+                    المنتجات
+                </a>
+                <a href="#cart" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                    السلة
+                </a>
+                <a href="#orders" class="nav-link">
+                    <i class="fas fa-clipboard-list"></i>
+                    طلباتي
+                </a>
+                
+                <div class="user-section">
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            تسجيل الدخول
+                        </button>
+                        <button class="btn btn-primary" id="registerBtn">
+                            <i class="fas fa-user-plus"></i>
+                            تسجيل جديد
+                        </button>
+                    </div>
+                    
+                    <div class="user-menu hidden" id="userMenu">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">مستخدم</span>
+                        </div>
+                        <div class="user-actions">
+                            <a href="#profile" class="user-action">
+                                <i class="fas fa-user"></i>
+                                الملف الشخصي
+                            </a>
+                            <a href="#orders" class="user-action">
+                                <i class="fas fa-clipboard-list"></i>
+                                طلباتي
+                            </a>
+                            <a href="#admin" class="user-action hidden" id="adminLink">
+                                <i class="fas fa-cog"></i>
+                                لوحة التحكم
+                            </a>
+                            <button class="user-action" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                تسجيل الخروج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البحث -->
+    <section class="search-section" id="searchSection">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" 
+                       id="searchInput" 
+                       placeholder="ابحث عن منتج..."
+                       class="search-input">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <select id="categoryFilter" class="category-filter">
+                    <option value="">جميع الفئات</option>
+                    <option value="إلكترونيات">إلكترونيات</option>
+                    <option value="ملابس">ملابس</option>
+                    <option value="كتب">كتب</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content" id="mainContent">
+        <!-- الصفحة الرئيسية -->
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Oveer</h1>
+                    <p>أفضل المنتجات بأفضل الأسعار</p>
+                    <button class="btn btn-primary btn-lg" id="shopNowBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        ابدأ التسوق الآن
+                    </button>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>شحن سريع</h3>
+                        <p>توصيل سريع لجميع أنحاء العراق</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>آمن وسهل</h3>
+                        <p>تجربة تسوق آمنة وسهلة</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <h3>دعم فني</h3>
+                        <p>دعم فني متواصل 24/7</p>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">منتجات مميزة</h2>
+                <div class="products-grid" id="featuredProducts">
+                    <!-- سيتم تحميل المنتجات هنا باستخدام JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة المنتجات -->
+        <section id="productsPage" class="page">
+            <div class="container">
+                <h1 class="page-title">جميع المنتجات</h1>
+                
+                <div class="products-header">
+                    <div class="products-count">
+                        <span id="productsCount">0</span> منتج
+                    </div>
+                    <div class="sort-options">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="default">ترتيب افتراضي</option>
+                            <option value="price-asc">السعر: من الأقل للأعلى</option>
+                            <option value="price-desc">السعر: من الأعلى للأقل</option>
+                            <option value="name">الاسم: أ-ي</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="allProducts">
+                    <!-- سيتم تحميل المنتجات هنا باستخدام JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة العربة -->
+        <section id="cartPage" class="page">
+            <div class="container">
+                <h1 class="page-title">عربة التسوق</h1>
+                
+                <div class="cart-container">
+                    <div class="cart-items" id="cartItems">
+                        <!-- سيتم تحميل عناصر العربة هنا -->
+                        <div class="empty-cart" id="emptyCart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>عربة التسوق فارغة</p>
+                            <a href="#products" class="btn btn-primary">
+                                <i class="fas fa-shopping-bag"></i>
+                                ابدأ التسوق
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary" id="cartSummary">
+                        <h3>ملخص الطلب</h3>
+                        <div class="summary-item">
+                            <span>عدد المنتجات:</span>
+                            <span id="summaryCount">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>المجموع:</span>
+                            <span id="summaryTotal">0.00 ر.س</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>الشحن:</span>
+                            <span id="summaryShipping">0.00 ر.س</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>الإجمالي:</span>
+                            <span id="summaryGrandTotal">0.00 ر.س</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>
+                            <i class="fas fa-credit-card"></i>
+                            إتمام الشراء
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الطلبات -->
+        <section id="ordersPage" class="page">
+            <div class="container">
+                <h1 class="page-title">طلباتي</h1>
+                
+                <div class="orders-container" id="ordersContainer">
+                    <!-- سيتم تحميل الطلبات هنا -->
+                    <div class="no-orders" id="noOrders">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>لا توجد طلبات سابقة</p>
+                        <a href="#products" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i>
+                            ابدأ التسوق الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة لوحة التحكم -->
+        <section id="adminPage" class="page">
+            <div class="container">
+                <h1 class="page-title">لوحة التحكم</h1>
+                
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="productsTab">
+                        <i class="fas fa-box"></i>
+                        إدارة المنتجات
+                    </button>
+                    <button class="admin-tab" data-tab="ordersTab">
+                        <i class="fas fa-clipboard-list"></i>
+                        إدارة الطلبات
+                    </button>
+                    <button class="admin-tab" data-tab="statsTab">
+                        <i class="fas fa-chart-bar"></i>
+                        الإحصائيات
+                    </button>
+                </div>
+                
+                <!-- إدارة المنتجات -->
+                <div class="admin-tab-content active" id="productsTab">
+                    <div class="admin-header">
+                        <h2>إدارة المنتجات</h2>
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <i class="fas fa-plus"></i>
+                            إضافة منتج جديد
+                        </button>
+                    </div>
+                    
+                    <div class="admin-products" id="adminProducts">
+                        <!-- سيتم تحميل المنتجات هنا -->
+                    </div>
+                </div>
+                
+                <!-- إدارة الطلبات -->
+                <div class="admin-tab-content" id="ordersTab">
+                    <div class="admin-header">
+                        <h2>إدارة الطلبات</h2>
+                    </div>
+                    
+                    <div class="admin-orders" id="adminOrders">
+                        <!-- سيتم تحميل الطلبات هنا -->
+                    </div>
+                </div>
+                
+                <!-- الإحصائيات -->
+                <div class="admin-tab-content" id="statsTab">
+                    <div class="admin-header">
+                        <h2>الإحصائيات</h2>
+                    </div>
+                    
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- سيتم تحميل الإحصائيات هنا -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Oveer </h3>
+                    <p>مشروع  متكامل لنظام تجارة إلكترونية</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#cart">عربة التسوق</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>معلومات التواصل</h3>
+                    <p>البريد الإلكتروني: info@graduation-store.com</p>
+                    <p>الهاتف: 0123456789</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Oveer. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نماذج -->
+    <!-- نموذج تسجيل الدخول -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تسجيل الدخول</h2>
+                <button class="modal-close" id="closeLoginModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني
+                        </label>
+                        <input type="email" 
+                               id="loginEmail" 
+                               required
+                               placeholder="ادخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <input type="password" 
+                               id="loginPassword" 
+                               required
+                               placeholder="ادخل كلمة المرور">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sign-in-alt"></i>
+                            تسجيل الدخول
+                        </button>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <p>ليس لديك حساب؟ <a href="#" id="showRegisterFromLogin">سجل الآن</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج التسجيل -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تسجيل جديد</h2>
+                <button class="modal-close" id="closeRegisterModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">
+                            <i class="fas fa-user"></i>
+                            الاسم الكامل
+                        </label>
+                        <input type="text" 
+                               id="registerName" 
+                               required
+                               placeholder="ادخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني
+                        </label>
+                        <input type="email" 
+                               id="registerEmail" 
+                               required
+                               placeholder="ادخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <input type="password" 
+                               id="registerPassword" 
+                               required
+                               placeholder="ادخل كلمة مرور قوية">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            <i class="fas fa-lock"></i>
+                            تأكيد كلمة المرور
+                        </label>
+                        <input type="password" 
+                               id="confirmPassword" 
+                               required
+                               placeholder="أعد إدخال كلمة المرور">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-user-plus"></i>
+                            إنشاء حساب
+                        </button>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <p>لديك حساب بالفعل؟ <a href="#" id="showLoginFromRegister">سجل الدخول</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة/تعديل منتج -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">إضافة منتج جديد</h2>
+                <button class="modal-close" id="closeProductModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-group">
+                        <label for="productName">
+                            <i class="fas fa-box"></i>
+                            اسم المنتج
+                        </label>
+                        <input type="text" 
+                               id="productName" 
+                               required
+                               placeholder="ادخل اسم المنتج">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">
+                            <i class="fas fa-align-left"></i>
+                            وصف المنتج
+                        </label>
+                        <textarea id="productDescription" 
+                                  required
+                                  rows="3"
+                                  placeholder="ادخل وصف المنتج"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">
+                                <i class="fas fa-tag"></i>
+                                السعر (ر.س)
+                            </label>
+                            <input type="number" 
+                                   id="productPrice" 
+                                   required
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productStock">
+                                <i class="fas fa-cubes"></i>
+                                الكمية المتاحة
+                            </label>
+                            <input type="number" 
+                                   id="productStock" 
+                                   required
+                                   min="0"
+                                   placeholder="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory">
+                                <i class="fas fa-list"></i>
+                                الفئة
+                            </label>
+                            <select id="productCategory" required>
+                                <option value="">اختر الفئة</option>
+                                <option value="إلكترونيات">إلكترونيات</option>
+                                <option value="ملابس">ملابس</option>
+                                <option value="كتب">كتب</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productImage">
+                                <i class="fas fa-image"></i>
+                                رابط الصورة
+                            </label>
+                            <input type="url" 
+                                   id="productImage" 
+                                   placeholder="ادخل رابط الصورة">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block" id="productFormSubmit">
+                            <i class="fas fa-save"></i>
+                            حفظ المنتج
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إتمام الشراء -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إتمام عملية الشراء</h2>
+                <button class="modal-close" id="closeCheckoutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="checkoutName">
+                            <i class="fas fa-user"></i>
+                            الاسم الكامل
+                        </label>
+                        <input type="text" 
+                               id="checkoutName" 
+                               required
+                               placeholder="ادخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkoutEmail">
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني
+                        </label>
+                        <input type="email" 
+                               id="checkoutEmail" 
+                               required
+                               placeholder="ادخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkoutPhone">
+                            <i class="fas fa-phone"></i>
+                            رقم الهاتف
+                        </label>
+                        <input type="tel" 
+                               id="checkoutPhone" 
+                               required
+                               placeholder="ادخل رقم هاتفك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkoutAddress">
+                            <i class="fas fa-map-marker-alt"></i>
+                            عنوان الشحن
+                        </label>
+                        <textarea id="checkoutAddress" 
+                                  required
+                                  rows="3"
+                                  placeholder="ادخل عنوان الشحن الكامل"></textarea>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>ملخص الطلب</h3>
+                        <div class="summary-item">
+                            <span>المجموع:</span>
+                            <span id="checkoutTotal">0.00 ر.س</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>الشحن:</span>
+                            <span id="checkoutShipping">0.00 ر.س</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>الإجمالي:</span>
+                            <span id="checkoutGrandTotal">0.00 ر.س</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-check-circle"></i>
+                            تأكيد الطلب
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- تنبيهات -->
+    <div class="alert-container" id="alertContainer"></div>
+
+    <!-- تحميل -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-circle-notch fa-spin"></i>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/admin.js"></script>
+    
+    <script>
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ التطبيق جاهز للعمل');
+            
+            // إخفاء شاشة التحميل بعد ثانيتين
+            setTimeout(() => {
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                if (loadingOverlay) {
+                    loadingOverlay.style.display = 'none';
+                }
+            }, 2000);
+            
+            // التحقق من وجود مستخدم مسجل الدخول
+            checkAuthStatus();
+            
+            // تحميل المنتجات المميزة
+            loadFeaturedProducts();
+            
+            // تحميل جميع المنتجات
+            loadAllProducts();
+            
+            // تحديث عداد العربة
+            updateCartCount();
+            
+            // إضافة مستمعي الأحداث
+            setupEventListeners();
+        });
+    </script>
+</body>
+</html>

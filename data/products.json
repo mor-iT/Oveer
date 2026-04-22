@@ -1,0 +1,70 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "هاتف ذكي",
+      "description": "هاتف ذكي بشاشة 6.5 بوصة، كاميرا ثلاثية",
+      "price": 1500,
+      "category": "إلكترونيات",
+      "image": "https://via.placeholder.com/300x200?text=هاتف+ذكي",
+      "stock": 50,
+      "rating": 4.5,
+      "createdAt": "2026-01-16T16:36:44.351Z"
+    },
+    {
+      "id": 2,
+      "name": "لابتوب",
+      "description": "لابتوب بأداء عالي للمحترفين",
+      "price": 3500,
+      "category": "إلكترونيات",
+      "image": "https://via.placeholder.com/300x200?text=لابتوب",
+      "stock": 30,
+      "rating": 4.8,
+      "createdAt": "2026-01-16T16:36:44.351Z"
+    },
+    {
+      "id": 3,
+      "name": "تيشيرت",
+      "description": "تيشيرت قطني عالي الجودة",
+      "price": 75,
+      "category": "ملابس",
+      "image": "https://via.placeholder.com/300x200?text=تيشيرت",
+      "stock": 100,
+      "rating": 4.2,
+      "createdAt": "2026-01-16T16:36:44.351Z"
+    },
+    {
+      "id": 4,
+      "name": "كتاب برمجة",
+      "description": "كتاب شامل لتعليم JavaScript",
+      "price": 120,
+      "category": "كتب",
+      "image": "https://via.placeholder.com/300x200?text=كتاب+برمجة",
+      "stock": 200,
+      "rating": 4.7,
+      "createdAt": "2026-01-16T16:36:44.351Z"
+    },
+    {
+      "id": 5,
+      "name": "سماعات",
+      "description": "سماعات لاسلكية عالية الجودة",
+      "price": 300,
+      "category": "إلكترونيات",
+      "image": "https://via.placeholder.com/300x200?text=سماعات",
+      "stock": 80,
+      "rating": 4.4,
+      "createdAt": "2026-01-16T16:36:44.351Z"
+    },
+    {
+      "id": 6,
+      "name": "ساعة ذكية",
+      "description": "ساعة ذكية بتتبع اللياقة البدنية",
+      "price": 800,
+      "category": "إلكترونيات",
+      "image": "https://via.placeholder.com/300x200?text=ساعة+ذكية",
+      "stock": 40,
+      "rating": 4.6,
+      "createdAt": "2026-01-16T16:36:44.351Z"
+    }
+  ]
+}
